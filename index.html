@@ -1,1 +1,259 @@
-#432719, #F1E3CC, #A47B4E, #F5F0E7, drawer Hot/Iced, copy struk
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kedai Tilas — Jejak Rasa, Ruang Cerita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #432719;
+      --ivory: #F5F0E7;
+      --cream: #F1E3CC;
+      --cream-light: #FBF7F0;
+      --gold: #A47B4E;
+      --gold-soft: rgba(164, 123, 78, 0.28);
+      --ink-muted: #6B5344;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--espresso);
+      background-color: var(--ivory);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    h1, h2, h3, .serif { font-family: "Fraunces", serif; letter-spacing: -0.02em; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(241, 227, 204, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gold-soft);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--espresso); }
+    .monogram {
+      width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--espresso);
+      background: var(--cream-light); display: grid; place-items: center;
+      font-family: "Fraunces", serif; font-weight: 700; font-size: 1.25rem;
+    }
+    .cart-btn {
+      background: var(--espresso); color: var(--ivory); border: 1px solid var(--espresso);
+      border-radius: var(--radius-pill); padding: 10px 18px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .cart-count { background: var(--cream); color: var(--espresso); font-size: 0.75rem; padding: 2px 8px; border-radius: var(--radius-pill); }
+    .hero { padding: 36px 0 28px; }
+    .hero-grid { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 20px; }
+    .hero-main {
+      background: linear-gradient(135deg, var(--cream-light), var(--cream));
+      border: 1px solid var(--gold-soft); border-radius: var(--radius-lg); padding: 34px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.1; margin: 10px 0 14px; }
+    .hero h1 em { color: var(--gold); }
+    .btn-primary {
+      display: inline-block; background: var(--espresso); color: var(--ivory);
+      text-decoration: none; padding: 11px 20px; border-radius: var(--radius-pill); font-weight: 600;
+    }
+    .hero-stamp {
+      background: var(--cream); border: 1px solid var(--gold); border-radius: var(--radius-lg);
+      padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .stamp-circle {
+      width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--espresso);
+      display: grid; place-items: center; background: var(--ivory); font-family: "Fraunces", serif; font-size: 2.4rem; font-weight: 700;
+    }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--gold-soft);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      border: 1px solid var(--gold-soft); background: var(--cream-light); color: var(--espresso);
+      padding: 7px 14px; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--espresso); color: var(--ivory); }
+    .bento-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 64px; }
+    .card {
+      background: var(--cream-light); border: 1px solid var(--gold-soft); border-radius: var(--radius-lg);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .card.wide { grid-column: span 2; background: linear-gradient(135deg, var(--cream), #E9D7BA); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .cat-tag { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--gold); }
+    .fav-badge { background: var(--espresso); color: var(--cream); font-size: 0.68rem; padding: 3px 9px; border-radius: var(--radius-pill); }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px dashed var(--gold-soft); }
+    .add-btn {
+      background: var(--espresso); color: var(--ivory); border: none; border-radius: var(--radius-pill);
+      padding: 8px 16px; font-weight: 600; cursor: pointer;
+    }
+    .overlay { position: fixed; inset: 0; background: rgba(67,39,25,0.42); opacity: 0; pointer-events: none; transition: 0.2s; z-index: 60; }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; width: min(400px, 100%); height: 100%;
+      background: var(--ivory); border-left: 1px solid var(--gold); transform: translateX(100%);
+      transition: 0.25s; z-index: 70; display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head, .drawer-foot { padding: 16px 20px; background: var(--cream); border-bottom: 1px dashed var(--gold); }
+    .drawer-foot { border-top: 1px dashed var(--gold); border-bottom: none; display: flex; flex-direction: column; gap: 10px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .cart-item { background: var(--cream-light); border: 1px solid var(--gold-soft); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .cart-item-row { display: flex; justify-content: space-between; align-items: center; }
+    .qty-btn, .temp-btn { border: 1px solid var(--gold); background: var(--cream); color: var(--espresso); border-radius: 999px; cursor: pointer; font-weight: 700; }
+    .qty-btn { width: 26px; height: 26px; }
+    .temp-btn { font-size: 0.72rem; padding: 3px 9px; background: var(--ivory); }
+    .temp-btn.active { background: var(--espresso); color: var(--ivory); }
+    textarea.note-input { width: 100%; min-height: 70px; border: 1px solid var(--gold-soft); border-radius: 12px; padding: 10px; background: var(--cream-light); }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .bento-grid { grid-template-columns: 1fr; } .card.wide { grid-column: span 1; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <div class="monogram">T</div>
+        <div><strong>KEDAI TILAS</strong><div style="font-size:0.78rem;color:var(--ink-muted)">Jejak Rasa, Ruang Cerita</div></div>
+      </a>
+      <button class="cart-btn" id="openCartBtn">Pesanan <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </header>
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="cat-tag">1990s Vintage Coffee Culture</div>
+          <h1>Seduhan hangat yang menyisakan <em>cerita.</em></h1>
+          <p style="color:var(--ink-muted);margin-bottom:18px">Racikan kopi hitam, signature gula aren, dan matcha dalam tata letak Bento ringkas.</p>
+          <a href="#menu" class="btn-primary">Lihat Menu &rarr;</a>
+        </div>
+        <div class="hero-stamp">
+          <div class="stamp-circle">T</div>
+          <div class="cat-tag">Monogram T</div>
+          <div style="font-size:0.85rem;color:var(--ink-muted)">Mulai Rp 8.000 &bull; Dine-In &amp; Takeaway</div>
+        </div>
+      </div>
+    </section>
+    <section id="menu">
+      <div class="section-head">
+        <h2>Menu Bento</h2>
+        <div class="filters" id="filterBar"></div>
+      </div>
+      <div class="bento-grid" id="menuGrid"></div>
+    </section>
+  </main>
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head" style="display:flex;justify-content:space-between;align-items:center">
+      <h3 class="serif">Bon Pesanan</h3>
+      <button id="closeCartBtn" style="border:1px solid var(--gold);border-radius:50%;width:32px;height:32px;cursor:pointer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartItems"></div>
+      <button class="add-btn" id="quickAddonBtn" style="align-self:flex-start">+1 Shot Espresso (Rp 5.000)</button>
+      <textarea id="orderNote" class="note-input" placeholder="Catatan: less ice, less sugar, meja 2..."></textarea>
+    </div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span id="cartTotal">Rp 0</span></div>
+      <div style="display:flex;gap:8px">
+        <button class="add-btn" id="copyReceiptBtn" style="flex:1">Copy Struk</button>
+        <button id="clearCartBtn" style="border:1px solid var(--espresso);background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer">Kosongkan</button>
+      </div>
+    </div>
+  </aside>
+  <script>
+    const menus = [
+      { id: "tilas-special", name: "Tilas Special", cat: "Signature", price: 18000, desc: "Racikan andalan Kedai Tilas", fav: true, wide: true, temp: true },
+      { id: "kopi-susu-gula-aren", name: "Es Kopi Susu Gula Aren", cat: "Signature", price: 15000, desc: "Espresso, susu, aren pilihan", fav: true, temp: true },
+      { id: "spanish-latte", name: "Spanish Latte", cat: "Signature", price: 16000, desc: "Creamy manis seimbang", temp: true },
+      { id: "americano", name: "Americano", cat: "Black Coffee", price: 12000, desc: "Hitam bersih, panas atau dingin", temp: true },
+      { id: "kopi-tubruk", name: "Kopi Tubruk", cat: "Black Coffee", price: 8000, desc: "Seduhan klasik penuh karakter", temp: false },
+      { id: "kopi-latte", name: "Kopi Latte", cat: "Signature", price: 15000, desc: "Halus dan ringan di lidah", temp: true },
+      { id: "cappuccino", name: "Cappuccino", cat: "Signature", price: 15000, desc: "Seimbang dengan busa susu lembut", temp: true },
+      { id: "matcha-latte", name: "Matcha Latte", cat: "Non Coffee", price: 16000, desc: "Matcha lembut berpadu susu", wide: true, temp: true },
+      { id: "matcha-aren", name: "Matcha Latte Gula Aren", cat: "Non Coffee", price: 17000, desc: "Sentuhan aren pada matcha", temp: true },
+      { id: "pure-matcha", name: "Pure Matcha", cat: "Non Coffee", price: 14000, desc: "Rasa teh hijau murni", temp: true },
+      { id: "addon-espresso", name: "Add-On Espresso", cat: "Tambahan", price: 5000, desc: "Ekstra 1 shot espresso", temp: false }
+    ];
+    const categories = ["Semua", "Signature", "Black Coffee", "Non Coffee", "Tambahan"];
+    const STORAGE_KEY = "kedai_tilas_cart_v1", NOTE_KEY = "kedai_tilas_note_v1";
+    let activeCat = "Semua", cart = [], orderNote = "";
+    try { cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); orderNote = localStorage.getItem(NOTE_KEY) || ""; } catch {}
+    const fmt = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    const save = () => { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); localStorage.setItem(NOTE_KEY, orderNote); };
+    function renderFilters() {
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = categories.map(c => `<button class="filter-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      bar.querySelectorAll("button").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderFilters(); renderMenu(); });
+    }
+    function renderMenu() {
+      const list = activeCat === "Semua" ? menus : menus.filter(m => m.cat === activeCat);
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = list.map(m => `
+        <article class="card ${m.wide && activeCat === "Semua" ? "wide" : ""}">
+          <div>
+            <div class="card-top"><span class="cat-tag">${m.cat}</span>${m.fav ? `<span class="fav-badge">Favorit</span>` : ""}</div>
+            <h3 style="margin:6px 0 4px">${m.name}</h3>
+            <p style="font-size:0.85rem;color:var(--ink-muted)">${m.desc}</p>
+          </div>
+          <div class="card-foot"><strong>${fmt(m.price)}</strong><button class="add-btn" data-id="${m.id}">Pesan</button></div>
+        </article>
+      `).join("");
+      grid.querySelectorAll(".add-btn").forEach(b => b.onclick = () => addToCart(b.dataset.id));
+    }
+    function addToCart(id) {
+      const m = menus.find(x => x.id === id); if (!m) return;
+      const ex = cart.find(x => x.id === id);
+      if (ex) ex.qty += 1; else cart.push({ id: m.id, name: m.name, price: m.price, qty: 1, temp: m.temp ? "Iced" : "" });
+      save(); renderCart();
+    }
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartTotal").textContent = fmt(cart.reduce((s, i) => s + i.price * i.qty, 0));
+      const el = document.getElementById("cartItems");
+      if (!cart.length) { el.innerHTML = `<p style="color:var(--ink-muted);text-align:center;padding:20px 0">Belum ada pesanan.</p>`; return; }
+      el.innerHTML = cart.map(i => {
+        const meta = menus.find(m => m.id === i.id);
+        return `<div class="cart-item">
+          <div class="cart-item-row"><strong>${i.name}</strong><div>
+            <button class="qty-btn" data-d="-1" data-id="${i.id}">&minus;</button>
+            <span style="margin:0 8px;font-weight:700">${i.qty}</span>
+            <button class="qty-btn" data-d="1" data-id="${i.id}">+</button>
+          </div></div>
+          ${meta && meta.temp ? `<div style="display:flex;gap:6px">
+            <button class="temp-btn ${i.temp === "Iced" ? "active" : ""}" data-t="Iced" data-id="${i.id}">Iced</button>
+            <button class="temp-btn ${i.temp === "Hot" ? "active" : ""}" data-t="Hot" data-id="${i.id}">Hot</button>
+          </div>` : ""}
+        </div>`;
+      }).join("");
+      el.querySelectorAll(".qty-btn").forEach(b => b.onclick = () => {
+        const idx = cart.findIndex(x => x.id === b.dataset.id);
+        if (idx > -1) { cart[idx].qty += Number(b.dataset.d); if (cart[idx].qty <= 0) cart.splice(idx, 1); save(); renderCart(); }
+      });
+      el.querySelectorAll(".temp-btn").forEach(b => b.onclick = () => {
+        const item = cart.find(x => x.id === b.dataset.id);
+        if (item) { item.temp = b.dataset.t; save(); renderCart(); }
+      });
+    }
+    const toggle = (open) => { document.getElementById("drawer").classList.toggle("open", open); document.getElementById("overlay").classList.toggle("open", open); };
+    document.getElementById("openCartBtn").onclick = () => toggle(true);
+    document.getElementById("closeCartBtn").onclick = () => toggle(false);
+    document.getElementById("overlay").onclick = () => toggle(false);
+    document.getElementById("quickAddonBtn").onclick = () => addToCart("addon-espresso");
+    const noteEl = document.getElementById("orderNote"); noteEl.value = orderNote;
+    noteEl.oninput = (e) => { orderNote = e.target.value; save(); };
+    document.getElementById("clearCartBtn").onclick = () => { cart = []; save(); renderCart(); };
+    document.getElementById("copyReceiptBtn").onclick = () => {
+      if (!cart.length) return;
+      const lines = ["KEDAI TILAS", ...cart.map(i => `${i.qty}x ${i.name}${i.temp ? ` (${i.temp})` : ""} - ${fmt(i.price * i.qty)}`), `TOTAL: ${fmt(cart.reduce((s, i) => s + i.price * i.qty, 0))}`];
+      if (orderNote.trim()) lines.push(`Catatan: ${orderNote.trim()}`);
+      navigator.clipboard.writeText(lines.join("\n"));
+    };
+    renderFilters(); renderMenu(); renderCart();
+  </script>
+</body>
+</html>
