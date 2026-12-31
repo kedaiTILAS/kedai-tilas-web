@@ -506,19 +506,21 @@
   </aside>
 
   <script>
-    const menus = [
-      { id: "tilas-special", name: "Tilas Special", cat: "Signature", price: 18000, desc: "Racikan andalan Kedai Tilas", fav: true, wide: true },
-      { id: "kopi-susu-gula-aren", name: "Es Kopi Susu Gula Aren", cat: "Signature", price: 15000, desc: "Espresso, susu, aren pilihan", fav: true },
-      { id: "spanish-latte", name: "Spanish Latte", cat: "Signature", price: 16000, desc: "Creamy manis seimbang" },
-      { id: "americano", name: "Americano", cat: "Black Coffee", price: 12000, desc: "Hitam bersih, panas atau dingin" },
-      { id: "kopi-tubruk", name: "Kopi Tubruk", cat: "Black Coffee", price: 8000, desc: "Seduhan klasik penuh karakter" },
-      { id: "kopi-latte", name: "Kopi Latte", cat: "Signature", price: 15000, desc: "Halus dan ringan di lidah" },
-      { id: "cappuccino", name: "Cappuccino", cat: "Signature", price: 15000, desc: "Seimbang dengan busa susu lembut" },
-      { id: "matcha-latte", name: "Matcha Latte", cat: "Non Coffee", price: 16000, desc: "Matcha lembut berpadu susu", wide: true },
-      { id: "matcha-aren", name: "Matcha Latte Gula Aren", cat: "Non Coffee", price: 17000, desc: "Sentuhan aren pada matcha" },
-      { id: "pure-matcha", name: "Pure Matcha", cat: "Non Coffee", price: 14000, desc: "Rasa teh hijau murni" },
-      { id: "addon-espresso", name: "Add-On Espresso", cat: "Tambahan", price: 5000, desc: "Ekstra 1 shot espresso" }
-    ];
+
+const menus = [
+  { id: "tilas-special", name: "Tilas Special", cat: "Signature", price: 18000, desc: "Racikan andalan Kedai Tilas", fav: true, wide: true },
+  { id: "kopi-susu-gula-aren", name: "Es Kopi Susu Gula Aren", cat: "Signature", price: 15000, desc: "Espresso, susu, aren pilihan", fav: true },
+  { id: "spanish-latte", name: "Spanish Latte", cat: "Signature", price: 16000, desc: "Creamy manis seimbang" },
+  { id: "americano", name: "Americano", cat: "Black Coffee", price: 12000, desc: "Hitam bersih, panas atau dingin" },
+  { id: "kopi-tubruk", name: "Kopi Tubruk", cat: "Black Coffee", price: 8000, desc: "Seduhan klasik penuh karakter" },
+  { id: "kopi-latte", name: "Kopi Latte", cat: "Signature", price: 15000, desc: "Halus dan ringan di lidah" },
+  { id: "cappuccino", name: "Cappuccino", cat: "Signature", price: 15000, desc: "Seimbang dengan busa susu lembut" },
+  { id: "matcha-latte", name: "Matcha Latte", cat: "Non Coffee", price: 16000, desc: "Matcha lembut berpadu susu", wide: true },
+  { id: "matcha-aren", name: "Matcha Latte Gula Aren", cat: "Non Coffee", price: 17000, desc: "Sentuhan aren pada matcha" },
+  { id: "pure-matcha", name: "Pure Matcha", cat: "Non Coffee", price: 14000, desc: "Rasa teh hijau murni" },
+  { id: "addon-espresso", name: "Add-On Espresso", cat: "Tambahan", price: 5000, desc: "Ekstra 1 shot espresso" }
+];
+
 
     const categories = ["Semua", "Signature", "Black Coffee", "Non Coffee", "Tambahan"];
     const STORAGE_KEY = "kedai_tilas_cart_v1";
